@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Madurai Bus Finder</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f4f6f8;
+    padding: 20px;
+}
+h1 { text-align: center; }
+
+.controls {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+select, button {
+    padding: 8px;
+    margin: 5px;
+    font-size: 16px;
+}
+
+.bus-card {
+    background: #fff;
+    padding: 15px;
+    margin: 15px auto;
+    width: 85%;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.route { font-weight: bold; }
+.time { color: red; }
+.busno { color: #2d00b2; font-weight: bold; }
+</style>
+</head>
+
+<body>
+
+<h1>🚌 Madurai Bus Finder</h1>
+
+<div class="controls">
+    <select id="sourceSelect">
+        <option value="">Select Source</option>
+    </select>
+
+    <select id="destSelect">
+        <option value="">Select Destination</option>
+    </select>
+
+    <button onclick="searchBus()">Search</button>
+</div>
+
+<div id="busContainer"></div>
+
+<script>
+
+const buses = [
+
+{source:"Mattuthavani",destination:"Periyar",time:"05:00 AM - 11:00 PM",busNo:["3","10","48","75","77"],stops:["Anna Nagar","Tallakulam","Goripalayam","Simmakkal","Periyar"]},
+
+{source:"Mattuthavani",destination:"Arapalayam",time:"05:30 AM - 10:30 PM",busNo:["10","48"],stops:["Anna Nagar","Tallakulam","Goripalayam","Arapalayam"]},
+
+{source:"Mattuthavani",destination:"Thirumangalam",time:"06:00 AM - 10:00 PM",busNo:["48","49"],stops:["Periyar","Arasaradi","Kappalur","Thirumangalam"]},
+
+{source:"Mattuthavani",destination:"Alanganallur",time:"06:30 AM - 09:00 PM",busNo:["31","32"],stops:["Othakadai","Koodal Nagar","Alanganallur"]},
+
+{source:"Mattuthavani",destination:"Melur",time:"05:45 AM - 09:00 PM",busNo:["15","15A"],stops:["Othakadai","Melur"]},
+
+{source:"Mattuthavani",destination:"K.K. Nagar",time:"06:00 AM - 10:00 PM",busNo:["20","20A"],stops:["Anna Nagar","K.K. Nagar"]},
+
+{source:"Mattuthavani",destination:"Tallakulam",time:"05:00 AM - 11:00 PM",busNo:["3","10","48"],stops:["Tallakulam"]},
+
+{source:"Mattuthavani",destination:"Goripalayam",time:"05:00 AM - 11:00 PM",busNo:["3","10","48","75"],stops:["Tallakulam","Goripalayam"]},
+
+{source:"Mattuthavani",destination:"Simmakkal",time:"05:00 AM - 11:00 PM",busNo:["3","10","75","77"],stops:["Tallakulam","Goripalayam","Simmakkal"]},
+
+{source:"Mattuthavani",destination:"Thiruparankundram",time:"06:00 AM - 09:30 PM",busNo:["48","49"],stops:["Periyar","Thiruparankundram"]},
+
+{source:"Mattuthavani",destination:"Tirunagar",time:"06:30 AM - 09:30 PM",busNo:["49","49A"],stops:["Periyar","Thiruparankundram","Tirunagar"]},
+
+{source:"Mattuthavani",destination:"Viraganoor",time:"06:00 AM - 09:00 PM",busNo:["12","12A"],stops:["Silaiman","Viraganoor"]},
+
+{source:"Mattuthavani",destination:"Silaiman",time:"05:30 AM - 09:00 PM",busNo:["12","12A"],stops:["Silaiman"]},
+
+{source:"Mattuthavani",destination:"Othakadai",time:"05:30 AM - 10:00 PM",busNo:["15","31"],stops:["Othakadai"]},
+
+{source:"Mattuthavani",destination:"Koodal Nagar",time:"06:00 AM - 09:30 PM",busNo:["31","32"],stops:["Othakadai","Koodal Nagar"]}
+
+];
+
+// Populate dropdowns
+const sourceSet = new Set();
+const destSet = new Set();
+
+buses.forEach(bus => {
+    sourceSet.add(bus.source);
+    destSet.add(bus.destination);
+});
+
+const sourceSelect = document.getElementById("sourceSelect");
+const destSelect = document.getElementById("destSelect");
+
+sourceSet.forEach(src => {
+    sourceSelect.innerHTML += `<option value="${src}">${src}</option>`;
+});
+
+destSet.forEach(dest => {
+    destSelect.innerHTML += `<option value="${dest}">${dest}</option>`;
+});
+
+// Search function
+function searchBus() {
+    const src = sourceSelect.value;
+    const dest = destSelect.value;
+
+    const container = document.getElementById("busContainer");
+    container.innerHTML = "";
+
+    const results = buses.filter(bus => 
+        (src === "" || bus.source === src) &&
+        (dest === "" || bus.destination === dest)
+    );
+
+    if (results.length === 0) {
+        container.innerHTML = "<p style='text-align:center;'>No buses found</p>";
+        return;
+    }
+
+    results.forEach(bus => {
+        const div = document.createElement("div");
+        div.className = "bus-card";
+
+        div.innerHTML = `
+            <div class="route">${bus.source} ➝ ${bus.destination}</div>
+            <div class="time">⏱ ${bus.time}</div>
+            <div class="busno">🚌 Bus No: ${bus.busNo.join(", ")}</div>
+            <div><strong>Stops:</strong></div>
+            <ul>
+                ${bus.stops.map(stop => `<li>${stop}</li>`).join("")}
+            </ul>
+        `;
+
+        container.appendChild(div);
+    });
+}
+
+</script>
+
+</body>
+</html>
