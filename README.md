@@ -1,21 +1,22 @@
-# Bus Finder 🚌
+# 🚌 Madurai Bus Finder
 
-A simple web application built using **HTML** and **CSS** that helps users find bus routes and schedules quickly.  
-The project focuses on a clean design and easy navigation for better user experience.
+A simple web application built using **HTML, CSS, and JavaScript** that helps users quickly find bus routes, timings, and stops in Madurai.  
+The app provides a clean interface with dropdowns for source and destination, and displays matching buses with details.
 
 ---
 
 ## 🚀 Features
-- Search for bus routes
-- Display bus timings and stops
-- Responsive design for mobile and desktop
-- Simple and lightweight interface
+- Search buses by source and destination
+- Shows bus timings and bus numbers
+- Displays intermediate stops for each route
+- Responsive design with clean UI
+- Lightweight — runs directly in the browser
 
 ---
 
 ## 🛠️ Tech Stack
-- **Frontend:** HTML, CSS
-- **Design:** Responsive layout, Flexbox/Grid
+- **Frontend:** HTML, CSS, JavaScript
+- **Design:** Responsive layout with Flexbox/Grid
 - **Version Control:** Git & GitHub
 
 ---
